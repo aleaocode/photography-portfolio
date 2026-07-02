@@ -1,10 +1,24 @@
 import { readdir } from "fs/promises";
 import Link from "next/link";
+import type { Metadata } from "next";
 import path from "path";
 
+import { StructuredData } from "../../_components/structured-data";
+import { absoluteUrl, breadcrumbJsonLd, createPageMetadata } from "../../seo";
 import { JournalGallery, type GalleryPhoto } from "./journal-gallery";
 
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
+const title = "Journal | André Leão";
+const description =
+  "Personal journal photography by André Leão, focused on atmosphere, film, everyday moments and visual stories.";
+
+export const metadata: Metadata = createPageMetadata({
+  title,
+  description,
+  path: "/projects/journal",
+  image: "/journal/8034149399_1e3ee97ccc_b.jpg",
+  imageAlt: "Journal photography by André Leão",
+});
 
 async function getJournalPhotos(): Promise<GalleryPhoto[]> {
   const directory = path.join(process.cwd(), "public", "journal");
@@ -27,26 +41,47 @@ async function getJournalPhotos(): Promise<GalleryPhoto[]> {
 
 export default async function JournalPage() {
   const photos = await getJournalPhotos();
+  const galleryJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    name: "Journal",
+    description,
+    url: absoluteUrl("/projects/journal"),
+    creator: {
+      "@id": absoluteUrl("/#andre-leao"),
+    },
+    image: photos.map((photo) => absoluteUrl(photo.src)),
+  };
 
   return (
     <main className="min-h-screen bg-[#0A0A0A] text-white">
-      <section className="flex min-h-screen flex-col px-6 py-8 sm:px-10 lg:px-16">
-        <header className="flex items-center justify-between gap-8">
+      <StructuredData
+        data={[
+          galleryJsonLd,
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+            { name: "Journal", path: "/projects/journal" },
+          ]),
+        ]}
+      />
+      <section className="flex min-h-[52svh] flex-col px-6 py-8 sm:min-h-screen sm:px-10 lg:px-16">
+        <header className="flex items-start justify-between gap-4 sm:items-center sm:gap-8">
           <Link
             href="/"
-            className="text-sm font-medium uppercase tracking-[0.28em] text-white/90 transition-opacity duration-300 hover:opacity-60"
+            className="inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.28em] text-white/90 transition-opacity duration-300 hover:opacity-60"
             aria-label="Andre Leao home"
           >
             AL
           </Link>
 
           <nav aria-label="Primary navigation">
-            <ul className="flex flex-wrap justify-end gap-x-6 gap-y-3 text-xs font-medium uppercase tracking-[0.22em] text-white/60 sm:gap-x-9">
+            <ul className="flex flex-wrap justify-end gap-x-4 gap-y-1 text-xs font-medium uppercase tracking-[0.22em] text-white/60 sm:gap-x-9 sm:gap-y-3">
               {["Projects", "About", "Contact"].map((item) => (
                 <li key={item}>
                   <Link
                     href={`/${item.toLowerCase()}`}
-                    className="transition-colors duration-300 hover:text-white"
+                    className="inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white"
                   >
                     {item}
                   </Link>
@@ -56,13 +91,13 @@ export default async function JournalPage() {
           </nav>
         </header>
 
-        <div className="flex flex-1 flex-col justify-end pb-14 pt-28 sm:pb-20 lg:pb-24">
+        <div className="flex flex-col pb-12 pt-16 sm:flex-1 sm:justify-end sm:pb-20 sm:pt-28 lg:pb-24">
           <div className="border-t border-white/15 pt-10">
             <p className="mb-8 text-sm font-medium uppercase tracking-[0.28em] text-white/45">
               Projects
             </p>
 
-            <h1 className="max-w-6xl text-[clamp(4rem,15vw,13rem)] font-semibold uppercase leading-[0.9] tracking-normal text-white">
+            <h1 className="max-w-6xl text-[clamp(3.1rem,15vw,13rem)] font-semibold uppercase leading-[0.9] tracking-normal text-white sm:text-[clamp(4rem,15vw,13rem)]">
               Journal
             </h1>
 

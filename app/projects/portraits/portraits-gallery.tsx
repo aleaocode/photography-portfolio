@@ -45,9 +45,9 @@ export function PortraitsGallery({ photos }: PortraitsGalleryProps) {
 
   return (
     <>
-      <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+      <div className="columns-1 gap-6 sm:columns-2 sm:gap-8 lg:columns-3">
         {photos.map((photo) => (
-          <figure key={photo.id} className="mb-8 break-inside-avoid">
+          <figure key={photo.id} className="mb-6 break-inside-avoid sm:mb-8">
             <button
               type="button"
               onClick={() => setActivePhoto(photo)}
@@ -66,14 +66,14 @@ export function PortraitsGallery({ photos }: PortraitsGalleryProps) {
 
       {activePhoto ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm sm:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 pt-20 backdrop-blur-sm sm:p-10"
           role="dialog"
           aria-modal="true"
           onClick={() => setActivePhoto(null)}
         >
           <button
             type="button"
-            className="absolute right-6 top-6 text-xs font-medium uppercase tracking-[0.24em] text-white/60 transition-colors duration-300 hover:text-white sm:right-10 sm:top-10"
+            className="absolute right-4 top-4 inline-flex min-h-11 items-center px-2 text-xs font-medium uppercase tracking-[0.24em] text-white/60 transition-colors duration-300 hover:text-white sm:right-10 sm:top-10"
             onClick={() => setActivePhoto(null)}
           >
             Close
@@ -83,7 +83,7 @@ export function PortraitsGallery({ photos }: PortraitsGalleryProps) {
           <img
             src={activePhoto.src}
             alt={activePhoto.alt}
-            className="max-h-[85vh] max-w-full object-contain"
+            className="max-h-[78svh] max-w-full object-contain sm:max-h-[85vh]"
             onClick={(event) => event.stopPropagation()}
           />
         </div>

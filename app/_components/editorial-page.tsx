@@ -17,22 +17,22 @@ export function EditorialPage({
   return (
     <main className="min-h-screen bg-[#0A0A0A] text-white">
       <section className="flex min-h-screen flex-col px-6 py-8 sm:px-10 lg:px-16">
-        <header className="flex items-center justify-between gap-8">
+        <header className="flex items-start justify-between gap-4 sm:items-center sm:gap-8">
           <Link
             href="/"
-            className="text-sm font-medium uppercase tracking-[0.28em] text-white/90 transition-opacity duration-300 hover:opacity-60"
+            className="inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.28em] text-white/90 transition-opacity duration-300 hover:opacity-60"
             aria-label="Andre Leao home"
           >
             AL
           </Link>
 
           <nav aria-label="Primary navigation">
-            <ul className="flex flex-wrap justify-end gap-x-6 gap-y-3 text-xs font-medium uppercase tracking-[0.22em] text-white/60 sm:gap-x-9">
+            <ul className="flex flex-wrap justify-end gap-x-4 gap-y-1 text-xs font-medium uppercase tracking-[0.22em] text-white/60 sm:gap-x-9 sm:gap-y-3">
               {navigation.map((item) => (
                 <li key={item}>
                   <Link
                     href={`/${item.toLowerCase()}`}
-                    className="transition-colors duration-300 hover:text-white"
+                    className="inline-flex min-h-11 items-center transition-colors duration-300 hover:text-white"
                   >
                     {item}
                   </Link>

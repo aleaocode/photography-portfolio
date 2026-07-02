@@ -137,7 +137,7 @@ export function ContactForm() {
           name="message"
           required
           rows={4}
-          className="w-full resize-y border border-white/15 bg-white/[0.025] px-4 py-3 text-base leading-7 text-white outline-none transition-colors duration-300 placeholder:text-white/25 focus:border-white/45"
+          className="min-h-32 w-full resize-y border border-white/15 bg-white/[0.025] px-4 py-3 text-base leading-7 text-white outline-none transition-colors duration-300 placeholder:text-white/25 focus:border-white/45"
         />
         {errors.message ? (
           <p className="mt-3 text-sm text-white/55">{errors.message}</p>
@@ -147,7 +147,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="inline-flex h-11 items-center border border-white/20 px-5 text-sm font-medium uppercase tracking-[0.22em] text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white hover:text-[#0A0A0A] disabled:pointer-events-none disabled:opacity-50"
+        className="inline-flex h-11 w-full items-center justify-center border border-white/20 px-5 text-sm font-medium uppercase tracking-[0.22em] text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white hover:text-[#0A0A0A] disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
       >
         {status === "submitting" ? "Sending" : "Submit"}
       </button>

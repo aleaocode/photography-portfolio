@@ -45,11 +45,11 @@ export function JournalGallery({ photos }: JournalGalleryProps) {
 
   return (
     <>
-      <div className="columns-1 gap-10 sm:columns-2 lg:columns-3 lg:gap-12">
+      <div className="columns-1 gap-6 sm:columns-2 sm:gap-10 lg:columns-3 lg:gap-12">
         {photos.map((photo, index) => (
           <figure
             key={photo.id}
-            className={`break-inside-avoid ${index % 3 === 1 ? "mb-14 pt-10" : "mb-10"} ${index % 5 === 2 ? "lg:pt-24" : ""}`}
+            className={`break-inside-avoid ${index % 3 === 1 ? "mb-8 sm:mb-14 sm:pt-10" : "mb-8 sm:mb-10"} ${index % 5 === 2 ? "lg:pt-24" : ""}`}
           >
             <button
               type="button"
@@ -69,14 +69,14 @@ export function JournalGallery({ photos }: JournalGalleryProps) {
 
       {activePhoto ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm sm:p-10"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 pt-20 backdrop-blur-sm sm:p-10"
           role="dialog"
           aria-modal="true"
           onClick={() => setActivePhoto(null)}
         >
           <button
             type="button"
-            className="absolute right-6 top-6 text-xs font-medium uppercase tracking-[0.24em] text-white/60 transition-colors duration-300 hover:text-white sm:right-10 sm:top-10"
+            className="absolute right-4 top-4 inline-flex min-h-11 items-center px-2 text-xs font-medium uppercase tracking-[0.24em] text-white/60 transition-colors duration-300 hover:text-white sm:right-10 sm:top-10"
             onClick={() => setActivePhoto(null)}
           >
             Close
@@ -86,7 +86,7 @@ export function JournalGallery({ photos }: JournalGalleryProps) {
           <img
             src={activePhoto.src}
             alt={activePhoto.alt}
-            className="max-h-[85vh] max-w-full object-contain"
+            className="max-h-[78svh] max-w-full object-contain sm:max-h-[85vh]"
             onClick={(event) => event.stopPropagation()}
           />
         </div>
