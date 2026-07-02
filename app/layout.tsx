@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "André Leão",
-  description: "Portaits, live events and journal.",
+  description:
+    "Portraits, live events and journal photography by André Leão. Capturing people, moments and stories across film and digital.",
 };
 
 export default function RootLayout({
