@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { StructuredData } from "../_components/structured-data";
 import {
@@ -75,11 +76,14 @@ export default function AboutPage() {
 
         <div className="flex flex-1 items-center pb-14 pt-24 sm:pb-20 sm:pt-28 lg:pb-24">
           <div className="grid w-full gap-14 border-t border-white/15 pt-10 lg:grid-cols-[0.82fr_1fr] lg:items-center lg:gap-24">
-            <div className="aspect-[4/5] max-w-xl overflow-hidden bg-white/[0.025] lg:max-w-2xl">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative aspect-[4/5] max-w-xl overflow-hidden bg-white/[0.025] lg:max-w-2xl">
+              <Image
                 src="/about/about.JPG"
                 alt="Portrait of Andre Leao"
+                fill
+                preload
+                quality={95}
+                sizes="(max-width: 1024px) calc(100vw - 48px), 42vw"
                 className="h-full w-full scale-[1.12] object-cover object-[73%_50%]"
               />
             </div>

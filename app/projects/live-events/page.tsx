@@ -3,9 +3,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import path from "path";
 
+import { getImageDimensions } from "../../_lib/image-dimensions";
 import { StructuredData } from "../../_components/structured-data";
 import { absoluteUrl, breadcrumbJsonLd, createPageMetadata } from "../../seo";
-import { LiveEventsGallery, type GalleryPhoto } from "./live-events-gallery";
+import { PhotoGallery, type GalleryPhoto } from "../_components/photo-gallery";
 
 const imageExtensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 const title = "Live Events | André Leão";
@@ -26,14 +27,21 @@ async function getLiveEventPhotos(): Promise<GalleryPhoto[]> {
   try {
     const files = await readdir(directory);
 
-    return files
+    const photos = files
       .filter((file) => imageExtensions.has(path.extname(file).toLowerCase()))
       .sort((a, b) => a.localeCompare(b))
-      .map((file, index) => ({
-        id: file,
-        src: `/live-events/${file}`,
-        alt: `Live Events photograph ${index + 1}`,
-      }));
+      .map(async (file, index) => {
+        const dimensions = await getImageDimensions(path.join(directory, file));
+
+        return {
+          id: file,
+          src: `/live-events/${file}`,
+          alt: `Live Events photograph ${index + 1}`,
+          ...dimensions,
+        };
+      });
+
+    return Promise.all(photos);
   } catch {
     return [];
   }
@@ -110,7 +118,10 @@ export default async function LiveEventsPage() {
 
       <section className="border-t border-white/10 px-6 py-24 sm:px-10 sm:py-32 lg:px-16">
         <div className="mx-auto max-w-7xl">
-          <LiveEventsGallery photos={photos} />
+          <PhotoGallery
+            photos={photos}
+            emptyMessage="Add images to /public/live-events and they will appear here."
+          />
         </div>
       </section>
     </main>
